@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Secure Messenger</title>
+    <link rel="icon" href="/v2/icons/favicon.svg">
+    <link rel="manifest" href="/v2/manifest.webmanifest">
+    <meta name="theme-color" content="#2b3599">
+    <link rel="apple-touch-icon" href="/v2/icons/icon-192.png">
+    <script src="/shared/theme.js"></script>
+    <link rel="stylesheet" href="/shared/ui.css?v=2">
+    <link rel="stylesheet" href="app.css?v=2">
+</head>
+<body>
+    <!-- Icon sprite: one stroke width, one 24px grid. Used through <use href="#i-name">. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+        <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path class="check-path" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M10 6a9.6 9.6 0 0 1 2-.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.4 7.6A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-1"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3 2-5 3.5-7 .5 2 1.5 3 3 3.5C12 8 12.5 5.5 14.5 3c.5 3 4 5.5 4 10 0 4.5-2.6 8-6.5 8z"/></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h8M5 19l1-4L16.5 4.500a2 2 0 0 1 3 3L9 18z"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><path d="M4 5h16v6H4zM4 13h16v6H4zM7.5 8v.01M7.5 16v.01"/></symbol>
+        <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 2.5l2.3 1.9 3-.2.9 2.9 2.5 1.6-.9 2.9.9 2.9-2.5 1.6-.9 2.9-3-.2-2.3 1.900-2.3-1.900-3 .2-.9-2.9-2.500-1.600.9-2.900-.9-2.900 2.500-1.600.9-2.900 3 .2zM8.800 11.700l2.200 2.200 4.200-4.400"/></symbol>
+        <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 14c1.800 2.600 5.200 2.600 7 0M9 9.500v.01M15 9.500v.01"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM15 9V4H5v11h4"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4L3 11l6 3 3 6zM21 4L9 14"/></symbol>
+        <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 5L4 11l6 6M4 11h9a7 7 0 0 1 7 7v1"/></symbol>
+        <symbol id="i-dot" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM12 10.500v.01"/></symbol>
+        <symbol id="i-go" viewBox="0 0 24 24"><path d="M4.500 12h15M13 5.500l6.500 6.500-6.500 6.500"/></symbol>
+    </svg>
+
+    <!-- ================= Sign in ================= -->
+    <main class="screen" id="authScreen">
+        <div class="auth">
+            <!-- A working demonstration: js/hero.js locks and opens the message with the real crypto.js. -->
+            <section class="hero" aria-label="Try how it works">
+                <a class="brand" href="/"><svg class="brand-mark" aria-hidden="true"><use href="/shared/logo.svg#mark"/></svg>Secure Messenger</a>
+                <div class="pitch">
+                    <h1>Say it. Only they can read it.</h1>
+                    <p>Try it. Your message is locked before it leaves you.</p>
+                </div>
+                <ol class="trip">
+                    <li class="stop-you"><span class="stop"><svg class="icon"><use href="#i-pen"/></svg></span>
+                        <div><label class="cap" for="demoSay">You write</label>
+                            <input class="demo-say" id="demoSay" maxlength="40" autocomplete="off" placeholder="Type your own message"></div></li>
+                    <li class="stop-server"><span class="stop"><svg class="icon"><use href="#i-server"/></svg></span>
+                        <div><p class="cap">Our server gets</p>
+                            <span class="demo-wire" id="demoWire">Loading the encryption library</span>
+                            <div class="hacks"><span>Be the attacker:</span>
+                                <button type="button" id="demoRead"><svg class="icon icon-sm"><use href="#i-eye"/></svg>Read it</button>
+                                <button type="button" id="demoChange"><svg class="icon icon-sm"><use href="#i-pen"/></svg>Change it</button></div></div></li>
+                    <li class="stop-bob"><span class="stop"><svg class="icon"><use href="#i-eye"/></svg></span>
+                        <div><p class="cap">Bob reads</p><span class="demo-bob wait" id="demoBob">Waiting for your message</span></div></li>
+                </ol>
+                <div class="proofs">
+                    <div><strong>20 of 20</strong>attacks blocked in our last test run</div>
+                    <div><strong>0 phone numbers</strong>a username is enough</div>
+                    <div><strong>Works in Telegram</strong>send sealed texts there too</div>
+                </div>
+                <p class="fine">The server still sees who you talk to and when, but never the words. <a href="/v2/lab/">Try to break it yourself</a></p>
+            </section>
+
+            <section class="door">
+                <button type="button" class="theme-pill" data-theme-btn><svg class="icon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span data-theme-label>Dark mode</span></button>
+                <div class="auth-form">
+                <div class="segmented" role="tablist" id="authTabs" data-index="0">
+                    <span class="thumb"></span>
+                    <button role="tab" type="button" aria-selected="true" data-mode="login">Sign in</button>
+                    <button role="tab" type="button" aria-selected="false" data-mode="register">Create account</button>
+                </div>
+                <h2 id="authTitle">Welcome back</h2>
+
+                <form id="authForm" novalidate>
+                    <!-- Shown when this browser already holds an account's locked keys, so only the password is needed. -->
+                    <div class="known" id="knownUser" hidden>
+                        <span class="avatar" id="knownAvatar" aria-hidden="true"></span>
+                        <div><strong id="knownName"></strong><span><svg class="icon icon-sm"><use href="#i-lock"/></svg>Keys on this device</span></div>
+                        <button type="button" class="link-btn" id="knownNot">Not you?</button>
+                    </div>
+                    <div class="field" id="userField">
+                        <label for="username">Username</label>
+                        <input class="input" id="username" autocomplete="username" spellcheck="false" autocapitalize="none" placeholder="e.g. alice">
+                        <div class="field-hint">Lowercase letters, numbers, _ or -</div>
+                    </div>
+                    <div class="field" id="passField">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <input class="input" id="password" type="password" autocomplete="current-password">
+                            <button type="button" class="icon-btn" id="showPass" aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button>
+                        </div>
+                        <div class="meter" id="passMeter" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+                        <div class="field-hint">At least 8 characters</div>
+                        <p class="caps" id="capsHint" hidden>Caps Lock is on</p>
+                    </div>
+                    <div class="field" id="emailField" hidden>
+                        <label for="email">Email (optional)</label>
+                        <input class="input" id="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" placeholder="you@example.com">
+                        <div class="field-hint">Only for password resets. We send a link to confirm it.</div>
+                    </div>
+                    <div class="banner banner-danger" id="formError" role="alert" hidden></div>
+                    <button class="btn btn-primary btn-block" id="authSubmit" type="submit">Sign in</button>
+                    <button class="link-btn" id="forgotBtn" type="button">Forgot password?</button>
+                    <p class="field-hint" id="cryptoStatus">Loading the encryption library…</p>
+                </form>
+
+                <form id="forgotForm" novalidate hidden>
+                    <p class="field-hint">Enter the email you confirmed for your account. If it belongs to an account, a reset link
+                        (valid 30 minutes, once) is on its way. Check your spam folder too.</p>
+                    <div class="field" id="forgotField">
+                        <label for="forgotEmail">Email</label>
+                        <input class="input" id="forgotEmail" type="email" autocomplete="email" spellcheck="false" autocapitalize="none">
+                        <div class="field-hint">The answer is the same whether or not the email has an account.</div>
+                    </div>
+                    <div class="banner banner-warn" id="forgotNote" role="status" hidden></div>
+                    <button class="btn btn-primary btn-block" id="forgotSubmit" type="submit">Send reset link</button>
+                    <button class="btn btn-quiet btn-block" id="forgotBack" type="button">Back to sign in</button>
+                </form>
+
+                <form id="resetForm" novalidate hidden>
+                    <p class="field-hint">Choose a new password. Every device signed in to this account is signed out.
+                        Your keys were locked with the old password, so this browser makes new keys after you sign in, and
+                        your contacts see that your security key changed.</p>
+                    <div class="field" id="resetField">
+                        <label for="resetPassword">New password</label>
+                        <input class="input" id="resetPassword" type="password" autocomplete="new-password">
+                        <div class="field-hint">At least 8 characters</div>
+                    </div>
+                    <div class="banner banner-danger" id="resetError" role="alert" hidden></div>
+                    <button class="btn btn-primary btn-block" id="resetSubmit" type="submit">Set new password</button>
+                    <button class="btn btn-quiet btn-block" id="resetBack" type="button">Back to sign in</button>
+                </form>
+
+                <ol class="steps" id="authSteps" hidden></ol>
+                <p class="auth-foot"><svg class="icon"><use href="#i-shield"/></svg><span>Your password unlocks your keys on this device. Our server stores only an Argon2id hash of it, never the password itself.</span></p>
+            </div></section>
+        </div>
+    </main>
+
+    <!-- ================= App ================= -->
+    <div class="screen shell" id="appScreen" hidden>
+        <aside class="sidebar">
+            <header class="side-top">
+                <h1>Chats</h1>
+                <button type="button" class="icon-btn" id="themeTop" data-theme-btn><svg class="icon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span class="sr-only" data-theme-label>Dark mode</span></button>
+                <button class="icon-btn" id="newChatBtn" aria-label="New chat" title="New chat"><svg class="icon"><use href="#i-pen"/></svg></button>
+                <button class="icon-btn me-btn" id="youBtn" aria-label="You and settings" title="You and settings"><span class="avatar" id="meAvatar"></span></button>
+            </header>
+            <div class="search">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input class="input" id="search" placeholder="Search or start a chat" autocomplete="off" spellcheck="false" aria-label="Search chats and messages, or type a username to start a chat">
+            </div>
+            <div class="search-results" id="searchResults" hidden></div>
+            <div class="lists" id="lists">
+                <button type="button" class="list-btn" id="openSm2Btn"><svg class="icon"><use href="#i-plane"/></svg>Open a Telegram message</button>
+                <div class="filters" id="filters" role="group" aria-label="Filter chats">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="unread" aria-pressed="false">Unread</button>
+                    <button type="button" data-filter="workspaces" aria-pressed="false">Workspaces</button>
+                </div>
+                <div class="ws-tools" id="wsTools" hidden>
+                    <button class="btn" id="wsNewBtn"><svg class="icon icon-sm"><use href="#i-plus"/></svg>New workspace</button>
+                    <button class="btn" id="wsJoinBtn">Join with a code</button>
+                </div>
+                <div id="wsList"></div>
+                <nav class="chat-list" id="chatList" aria-label="Chats"></nav>
+            </div>
+            <div class="sidebar-foot" id="liveBar" role="status" hidden><span class="live-dot" id="liveDot"></span><span id="liveText"></span></div>
+            <button class="fab" id="fabBtn" aria-label="New chat"><svg class="icon"><use href="#i-pen"/></svg></button>
+        </aside>
+
+        <section class="convo" id="convo">
+            <div class="empty-convo" id="convoEmpty">
+                <div>
+                    <svg class="brand-mark" aria-hidden="true"><use href="/shared/logo.svg#mark"/></svg>
+                    <h2>Pick a chat</h2>
+                    <p>Your messages are locked on this device before they leave it.</p>
+                    <button class="btn btn-primary" id="emptyNewBtn"><svg class="icon icon-sm"><use href="#i-pen"/></svg>New chat</button>
+                </div>
+            </div>
+
+            <div class="convo-main" id="convoMain" hidden>
+                <header class="convo-head">
+                    <button class="icon-btn back-btn" id="backBtn" aria-label="Back to chats"><svg class="icon"><use href="#i-back"/></svg></button>
+                    <div class="peer" id="peerBox">
+                        <span class="avatar" id="peerAvatar" aria-hidden="true"></span>
+                        <div class="who"><strong id="peerName"></strong>
+                            <div class="sub"><button class="chip chip-warn" id="trustChip" title="Safety number and details"><svg class="icon icon-sm"><use href="#i-shield"/></svg><span>Not verified</span></button><span id="peerSub">End-to-end encrypted</span></div></div>
+                    </div>
+                    <button class="icon-btn" id="curtainBtn" aria-pressed="false" aria-label="See what our server stores" title="See what our server stores"><svg class="icon"><use href="#i-server"/></svg></button>
+                </header>
+                <div class="banner-slot" id="bannerSlot"></div>
+                <div class="mid" id="mid">
+                    <div class="thread" id="thread" aria-live="polite"></div>
+                    <button class="down-btn" id="downBtn" aria-label="Go to the newest message" hidden><svg class="icon"><use href="#i-down"/></svg></button>
+                </div>
+                <footer class="composer" id="composer">
+                    <div class="dlp" id="dlp" hidden><svg class="icon icon-sm"><use href="#i-alert"/></svg><span id="dlpText"></span></div>
+                    <div class="reply-bar" id="replyBar" hidden><svg class="icon icon-sm"><use href="#i-reply"/></svg><div><strong id="replyName"></strong><span id="replyText"></span></div><button type="button" class="icon-btn" id="replyOff" aria-label="Don't reply"><svg class="icon icon-sm"><use href="#i-x"/></svg></button></div>
+                    <div class="options" id="options" hidden>
+                        <strong><svg class="icon icon-sm"><use href="#i-clock"/></svg>Sensitive, disappears after</strong>
+                        <span class="chips" id="ttlChips">
+                            <button type="button" data-ttl="30" aria-pressed="false">30 s</button>
+                            <button type="button" data-ttl="60" aria-pressed="true">1 min</button>
+                            <button type="button" data-ttl="300" aria-pressed="false">5 min</button>
+                        </span>
+                        <label class="check"><input type="checkbox" id="oneTime" checked>View once</label>
+                        <label class="check"><input type="checkbox" id="askPass">Ask for password to open</label>
+                        <button type="button" class="icon-btn" id="sensitiveOff" aria-label="Turn off sensitive"><svg class="icon icon-sm"><use href="#i-x"/></svg></button>
+                    </div>
+                    <div class="menu" id="moreMenu" hidden>
+                        <button type="button" id="sensitiveBtn" aria-pressed="false"><svg class="icon"><use href="#i-clock"/></svg><span>Sensitive message<small>Can be read once, then it's gone</small></span></button>
+                        <button type="button" id="attachBtn" hidden><svg class="icon"><use href="#i-clip"/></svg><span>Photo or PDF<small>Encrypted before it's uploaded</small></span></button>
+                        <button type="button" id="sealBtn"><svg class="icon"><use href="#i-plane"/></svg><span>Seal for Telegram<small>Copy a locked 🔒SM2 text into any chat</small></span></button>
+                    </div>
+                    <div class="faces" id="faces" role="group" aria-label="Emoji" hidden></div>
+                    <div class="compose-box">
+                        <button type="button" class="icon-btn" id="moreBtn" aria-label="More: sensitive message, files, Telegram" aria-expanded="false"><svg class="icon"><use href="#i-plus"/></svg></button>
+                        <textarea id="text" rows="1" placeholder="Message" aria-label="Message"></textarea>
+                        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf" hidden>
+                        <button type="button" class="icon-btn" id="faceBtn" aria-label="Emoji" aria-expanded="false"><svg class="icon"><use href="#i-smile"/></svg></button>
+                        <button class="icon-btn send-btn off" id="sendBtn" aria-label="Send"><svg class="icon"><use href="#i-go"/></svg></button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+    </div>
+
+    <!-- You: what used to be a row of unlabelled icons -->
+    <dialog class="dialog side side-left" id="youDialog" aria-label="You and settings">
+        <header class="side-head"><button class="icon-btn" data-close aria-label="Back to chats"><svg class="icon"><use href="#i-back"/></svg></button><h2>You</h2></header>
+        <div class="side-who"><span class="avatar" id="youAvatar" aria-hidden="true"></span><strong id="meName"></strong><span>Your keys are locked on this device</span></div>
+        <div class="set-list">
+                <button class="set" id="recoveryBtn"><svg class="icon"><use href="#i-shield"/></svg><span>Recovery phrase<small>8 words that bring your keys back</small></span></button>
+                <button class="set" id="emailBtn"><svg class="icon"><use href="#i-mail"/></svg><span>Email<small>Only to reset a forgotten password</small></span></button>
+                <button class="set" id="themeBtn" data-theme-btn><svg class="icon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span><span data-theme-label>Dark mode</span><small>Change the theme</small></span></button>
+                <button class="set" id="logoutBtn"><svg class="icon"><use href="#i-logout"/></svg><span id="logoutText">Sign out<small>Your keys stay locked here</small></span></button>
+        </div>
+    </dialog>
+
+    <!-- New chat -->
+    <dialog class="dialog side side-left" id="newDialog" aria-label="New chat">
+        <header class="side-head"><button class="icon-btn" data-close aria-label="Back to chats"><svg class="icon"><use href="#i-back"/></svg></button><h2>New chat</h2></header>
+        <div class="search"><svg class="icon"><use href="#i-search"/></svg><input class="input" id="newUser" placeholder="Type a username" aria-label="Type a username" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <div class="set-list" id="newPeople"></div>
+        <div class="set-list">
+                <button class="set" id="newWsBtn"><svg class="icon"><use href="#i-users"/></svg><span>New workspace<small>Private channels for a class or team</small></span></button>
+                <button class="set" id="newJoinBtn"><svg class="icon"><use href="#i-plus"/></svg><span>Join with an invite code<small>The admin gives you the code</small></span></button>
+        </div>
+    </dialog>
+
+    <!-- Contact: safety number and the four signs -->
+    <dialog class="dialog side" id="safetyDialog" aria-labelledby="safetyTitle">
+        <header class="side-head"><button class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button><h2>Contact</h2></header>
+        <div class="side-who"><span class="avatar" id="safetyAvatar" aria-hidden="true"></span><strong id="safetyName"></strong></div>
+        <div class="dialog-body">
+            <h2 id="safetyTitle">Verify</h2>
+            <p id="safetyText"></p>
+            <div class="safety" id="safetyNumber"></div>
+            <div id="safetySigns"></div>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="safetyLater">Not now</button>
+            <button class="btn btn-primary" id="safetyConfirm">Numbers match</button>
+        </div>
+    </dialog>
+
+    <!-- How a message was protected -->
+    <dialog class="dialog side" id="protectDialog">
+        <header class="side-head"><button class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button><h2>How this was protected</h2></header>
+        <div class="dialog-body">
+            <dl class="facts" id="protectFacts"></dl>
+            <div>
+                <p class="small-label">Exactly what went through the server:</p>
+                <pre class="wire cipher" id="protectWire"></pre>
+            </div>
+        </div>
+        <div class="dialog-actions"><button class="btn btn-quiet" id="protectClose">Close</button></div>
+    </dialog>
+
+    <!-- Password check for sensitive messages -->
+    <dialog class="dialog" id="phraseDialog">
+        <div class="dialog-body" id="phraseShow">
+            <h2>Your recovery phrase</h2>
+            <p>These 8 words can bring your keys back if you ever forget your password. Write them down or save them somewhere
+                safe (a password manager, or your Telegram Saved Messages). <strong>Anyone who has these words can take your keys</strong>,
+                and we can't show them again. We store only a copy of your keys that these words unlock.</p>
+            <ol class="phrase" id="phraseWords"></ol>
+            <div class="phrase-actions">
+                <button class="btn btn-quiet" id="phraseCopy" type="button">Copy</button>
+                <button class="btn btn-quiet" id="phraseDownload" type="button">Download</button>
+                <button class="btn btn-quiet" id="phrasePrint" type="button">Print</button>
+            </div>
+        </div>
+        <form class="dialog-body" id="phraseCheck" hidden novalidate>
+            <h2>Check you saved it</h2>
+            <p id="phraseCheckText"></p>
+            <div class="field" id="phraseCheckField">
+                <div class="check-row">
+                    <label for="phraseA" id="phraseALabel"></label>
+                    <input class="input" id="phraseA" autocomplete="off" spellcheck="false" autocapitalize="none">
+                </div>
+                <div class="check-row">
+                    <label for="phraseB" id="phraseBLabel"></label>
+                    <input class="input" id="phraseB" autocomplete="off" spellcheck="false" autocapitalize="none">
+                </div>
+                <div class="field-hint">Type the words exactly as written.</div>
+            </div>
+        </form>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="phraseSkip" type="button">Skip for now</button>
+            <button class="btn btn-primary" id="phraseNext" type="button">I've saved it</button>
+        </div>
+    </dialog>
+
+    <dialog class="dialog" id="restoreDialog">
+        <form class="dialog-body" id="restoreForm" novalidate>
+            <h2>Restore your keys</h2>
+            <p>You have a recovery phrase for this account. Enter your 8 words to keep your keys: your contacts then see no
+                "security key changed" warning. Your old chats, saved contacts and verified ticks stay only on the device that had them,
+                so here you start with none and trust each contact again as if new.</p>
+            <p class="field-hint" id="restoreWhen"></p>
+            <div class="field" id="restoreField">
+                <label for="restorePhrase">Recovery phrase</label>
+                <input class="input" id="restorePhrase" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="eight words separated by spaces">
+                <div class="field-hint">Words from the list, lowercase.</div>
+            </div>
+        </form>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="restoreNew" type="button">Make new keys instead</button>
+            <button class="btn btn-primary" id="restoreOk" type="button">Restore keys</button>
+        </div>
+    </dialog>
+
+    <dialog class="dialog" id="emailDialog">
+        <form class="dialog-body" id="emailForm" novalidate>
+            <h2>Email for password reset</h2>
+            <p id="emailState"></p>
+            <div class="field" id="emailEditField">
+                <label for="emailInput">Email</label>
+                <input class="input" type="email" id="emailInput" autocomplete="email" spellcheck="false" autocapitalize="none">
+                <div class="field-hint">We send a link to confirm it (check spam too). Only a confirmed email can reset your password.</div>
+            </div>
+            <div class="field" id="emailPassField">
+                <label for="emailPassword">Your password</label>
+                <input class="input" type="password" id="emailPassword" autocomplete="current-password">
+                <div class="field-hint">Needed so a stolen session can't move your account to someone else's email.</div>
+            </div>
+        </form>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="emailCancel">Close</button>
+            <button class="btn btn-primary" id="emailSave">Send confirmation link</button>
+        </div>
+    </dialog>
+
+    <dialog class="dialog" id="passDialog">
+        <form class="dialog-body" id="passForm">
+            <h2>Enter your password</h2>
+            <p>The sender asked for a password check before this message opens.</p>
+            <div class="field">
+                <input class="input" type="password" id="passInput" aria-label="Password" autocomplete="current-password">
+                <div class="field-hint" id="passHint"></div>
+            </div>
+        </form>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="passCancel">Cancel</button>
+            <button class="btn btn-primary" id="passOk">Open message</button>
+        </div>
+    </dialog>
+
+    <!-- A message sealed as a 🔒SM2 text for Telegram -->
+    <dialog class="dialog" id="sealDialog">
+        <div class="dialog-body">
+            <h2>Sealed for <span id="sealPeer"></span></h2>
+            <p>Paste this into any Telegram chat. Telegram only sees scrambled text, and only the person you sealed it for can open it.</p>
+            <pre class="wire cipher sealed-text" id="sealOut"></pre>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="sealClose">Close</button>
+            <button class="btn btn-quiet" id="sealCopy">Copy</button>
+            <button class="btn btn-primary" id="sealShare" hidden>Share to a chat</button>
+        </div>
+    </dialog>
+
+    <!-- Open a pasted 🔒SM2 text -->
+    <dialog class="dialog" id="openDialog">
+        <form class="dialog-body" id="openForm">
+            <h2>Open a 🔒SM2 message</h2>
+            <p>Paste the whole message you got in Telegram. It's checked for tampering and replays before it opens.</p>
+            <div class="field">
+                <textarea class="input cipher open-input" id="openInput" rows="4" aria-label="🔒SM2 message" spellcheck="false" placeholder="🔒SM2:…"></textarea>
+                <div class="field-hint" id="openHint"></div>
+            </div>
+        </form>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="openCancel">Cancel</button>
+            <button class="btn btn-primary" id="openGo">Open</button>
+        </div>
+    </dialog>
+
+    <!-- Generic confirm -->
+    <dialog class="dialog" id="confirmDialog">
+        <div class="dialog-body">
+            <h2 id="confirmTitle"></h2>
+            <p id="confirmText"></p>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="confirmCancel">Cancel</button>
+            <button class="btn btn-primary" id="confirmOk">Continue</button>
+        </div>
+    </dialog>
+
+    <!-- Workspaces: one text question (name, invite code) -->
+    <dialog class="dialog" id="textDialog">
+        <form class="dialog-body" id="textForm">
+            <h2 id="textTitle"></h2>
+            <p id="textText"></p>
+            <div class="field">
+                <input class="input" id="textInput" autocomplete="off" spellcheck="false" maxlength="80">
+                <div class="field-hint" id="textHint"></div>
+            </div>
+        </form>
+        <div class="dialog-actions">
+            <button class="btn btn-quiet" id="textCancel">Cancel</button>
+            <button class="btn btn-primary" id="textOk">Continue</button>
+        </div>
+    </dialog>
+
+    <!-- Workspaces: members, approvals, invite code, channel members (content built by workspace.js) -->
+    <dialog class="dialog panel-dialog" id="panelDialog">
+        <div class="dialog-body">
+            <h2 id="panelTitle"></h2>
+            <p id="panelText"></p>
+            <div class="panel" id="panelBody"></div>
+        </div>
+        <div class="dialog-actions" id="panelActions"></div>
+    </dialog>
+
+    <div class="toasts" id="toasts" aria-live="assertive"></div>
+
+    <!-- Order matters: libsodium, then the shared crypto and DLP modules, then the app. -->
+    <script src="/shared/vendor/libsodium.js"></script>
+    <script src="/shared/wordlist.js"></script>
+    <script src="/shared/crypto.js"></script>
+    <script src="/shared/message.js"></script>
+    <script src="/shared/dlp.js"></script>
+    <script type="module" src="m/app.js"></script>
+</body>
+</html>

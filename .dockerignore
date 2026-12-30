@@ -1,0 +1,17 @@
+.git
+.venv
+.agents
+.codex
+.claude
+secrets
+**/.env
+**/.env.*
+backend/data
+**/__pycache__
+**/*.pyc
+attacks
+docs
+plan
+prompts
+scripts
+*.md

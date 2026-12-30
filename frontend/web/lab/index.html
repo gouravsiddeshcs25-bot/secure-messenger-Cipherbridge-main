@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Try to break it | Secure Messenger</title>
+    <link rel="icon" href="/v2/icons/favicon.svg">
+    <meta name="theme-color" content="#2b3599">
+    <script src="/shared/theme.js"></script>
+    <link rel="stylesheet" href="/shared/ui.css?v=2">
+    <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+        <symbol id="i-twice" viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 4 4v0a4 4 0 0 1-4 4H8M8 5L4 9l4 4"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12L20 3M16.500 6.500l3 3"/></symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.500v.01"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V6z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    </svg>
+
+    <header class="band">
+        <div class="wrap">
+            <nav class="top">
+                <a class="brand" href="/"><svg class="brand-mark" aria-hidden="true"><use href="/shared/logo.svg#mark"/></svg>Secure Messenger</a>
+                <a class="btn" href="/v2/">Open the messenger</a>
+            </nav>
+            <div class="lead">
+                <h1>Try to break it</h1>
+                <p>You are the attacker: you control the network and the server. Alice writes to Bob, and everything passes through your hands.</p>
+                <label for="say">Alice writes to Bob</label>
+                <input id="say" maxlength="60" autocomplete="off" value="Send 500 to Ravi before 6">
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="picks" id="picks" role="group" aria-label="Choose an attack">
+            <button type="button" data-attack="change" aria-pressed="true"><svg class="icon"><use href="#i-pen"/></svg><span>Change it</span></button>
+            <button type="button" data-attack="twice" aria-pressed="false"><svg class="icon"><use href="#i-twice"/></svg><span>Send it twice</span></button>
+            <button type="button" data-attack="swap" aria-pressed="false"><svg class="icon"><use href="#i-swap"/></svg><span>Swap Bob's key</span></button>
+            <button type="button" data-attack="guess" aria-pressed="false"><svg class="icon"><use href="#i-key"/></svg><span>Guess the key</span></button>
+        </div>
+        <p class="task" id="task">Loading the encryption library</p>
+        <div class="stage" id="stage"></div>
+        <p class="why" id="why" role="status" hidden></p>
+        <p class="note">The right side uses the same encryption and checking functions as the app, with keys made just now in this page. The left side is a simulation of an app without those checks. Nothing you type here is sent or saved. This page is a demonstration: our measured results come from <a href="/#attacks">the attack tests</a>.</p>
+    </main>
+
+    <script src="/shared/vendor/libsodium.js"></script>
+    <script src="/shared/crypto.js"></script>
+    <script src="/shared/message.js"></script>
+    <script type="module" src="lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 5 84 84">
+  <!-- The "talking lock": a padlock whose body is a speech bubble. The three dots mean "typing" and a hidden password.
+       Pages draw it with <use href="/shared/logo.svg#mark">, in the text colour of the place it stands. -->
+  <symbol id="mark" viewBox="6 5 84 84">
+    <path d="M31 42V30a17 17 0 0 1 34 0v12" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="10"/>
+    <path d="M34 38h28a24 24 0 0 1 0 48H16a6 6 0 0 1-6-6V62a24 24 0 0 1 24-24zM26 62a5 5 0 1 0 10 0 5 5 0 1 0-10 0zM43 62a5 5 0 1 0 10 0 5 5 0 1 0-10 0zM60 62a5 5 0 1 0 10 0 5 5 0 1 0-10 0z" fill="currentColor" fill-rule="evenodd"/>
+  </symbol>
+</svg>

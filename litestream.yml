@@ -1,0 +1,15 @@
+# Litestream: continuous backup of the SQLite database into an S3-compatible bucket (Neon Object Storage).
+# ${...} values come from the environment (Render's settings page). The keys themselves are read by Litestream from
+# AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY, so they never appear in this file.
+# The backup holds only what the database holds: usernames, password hashes, public keys, ciphertext.
+dbs:
+  - path: /data/messenger.db
+    replica:
+      type: s3
+      bucket: ${S3_BUCKET}
+      path: ${LITESTREAM_PREFIX}
+      endpoint: ${AWS_ENDPOINT_URL_S3}
+      region: ${AWS_REGION}
+      # Neon (like most non-AWS storage) only accepts path-style addresses (https://host/bucket/key). Litestream only
+      # switches this on by itself for providers it recognises, and Neon isn't one: without it every call got 404.
+      force-path-style: true
